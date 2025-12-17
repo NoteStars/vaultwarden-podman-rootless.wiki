@@ -133,3 +133,18 @@ services:
       - "1111:80"
     restart: unless-stopped
 ```
+
+<details>
+<summary>Restore the Database</summary
+
+```
+docker exec -i vaultwarden-db pg_restore \
+  --username=vaultwarden \
+  --dbname=vaultwarden \
+  --clean \
+  --if-exists < /path-to/filename-backup.service.dump
+```
+
+</details>
+
+</summary>
