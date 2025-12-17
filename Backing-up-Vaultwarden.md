@@ -4,6 +4,11 @@ There are many ways we could backup Vaultwarden. We're going to use [ttionya/vau
 Make sure you have rclone configured inside the `vaultwarden` user and not as your previledged user. 
 
 ## Create the Backup Containers
+
+- To retrieve the secret for `PG_PASSWORD`, run the following command:
+   - `podman run --rm --secret postgres_password alpine cat /run/secrets/postgres_password`
+   - Replace `PG_PASSWORD` in `vaultwarden-backup.container` with the value it returned
+---
 - `vaultwarden-backup.container`
   - ```systemd
     [Container]
@@ -29,3 +34,8 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     Volume=/home/vaultwarden/.config/rclone:/config/rclone:ro # Mounts rclone
     DNS=1.1.1.1
     ```
+- `vaultwarden-backup.volume`
+   ```
+   [Volume]
+   VolumeName=vaultwarden-rclone-data
+   ```
