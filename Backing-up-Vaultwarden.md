@@ -81,10 +81,12 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
 
 <summary>Create the new folders on the machine that's being migrated to</summary>
 
-* Note: This assumes you have a **clean slate** on the new machine with the database being migrated over. If you want to ***restore*** and *overwrite* the existing instance, check out [Restore](https://github.com/ttionya/vaultwarden-backup?tab=readme-ov-file#restore).
+* Note: This assumes you have a **clean slate** on the new machine with the database being migrated over. 
 
   * ```
     mkdir -p ~/vaultwarden/{data,db,backup}
     cd ~/vaultwarden
     ```
+
+* To ***restore*** and *overwrite* an existing instance, check out [Restore](https://github.com/ttionya/vaultwarden-backup?tab=readme-ov-file#restore).
 </details>
