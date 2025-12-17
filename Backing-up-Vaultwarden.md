@@ -61,7 +61,7 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
 ---
 ### 2. Manually Run the Backup Script
 * Execute the backup script by running: 
-  * `podman exec vaultywarden-backup bash /app/backup.sh`
+  * `podman exec vaultwarden-backup bash /app/backup.sh`
 ---
 
 ### 3. Restoring the PostgreSQL Dump
