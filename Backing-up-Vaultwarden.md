@@ -3,7 +3,26 @@ There are many ways we could backup Vaultwarden. We're going to use [ttionya/vau
 
 Make sure you have rclone configured inside the `vaultwarden` user and not as your privileged user. 
 
-## Create the Backup Containers
+---
+<details>
+
+<summary>Optional: Rclone Configuration - Change the Scope for Limited Visibility</summary>
+
+* When configuring rclone:
+
+
+* ```
+  rclone config
+  # Choose "n" for new remote
+  # Select "drive" for Google Drive
+  # When asked for scope, choose: 3 (drive.file)
+  ```
+* With drive.file scope, rclone will only see the backup folder it creates and files it writes. It won't show your other Drive   files. If you want to write to an existing folder you created manually, that won't work with drive.file scope. You'd need to let rclone create the folder, or use option 1 with full access.
+
+</details>
+
+---
+### 1. Create the Backup Containers
 
 - To retrieve the secret for `PG_PASSWORD`, run the following command:
    - `podman run --rm --secret postgres_password alpine cat /run/secrets/postgres_password`
@@ -39,3 +58,33 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     [Volume]
     VolumeName=vaultwarden-rclone-data
     ```
+---
+### 2. Manually Run the Backup Script
+* Execute the backup script by running: 
+  * `podman exec vaultywarden-backup bash /app/backup.sh`
+---
+
+### 3. Restoring the PostgreSQL Dump
+
+<details>
+
+<summary>Once you have it downloaded on a Linux machine, run the following to extract a .zip:</summary>
+    
+* `unzip -P zip_password <file_name>/backup.service.zip`
+* You should see a `.pem`, `.dump`, or more depending on your Vaultwarden instance
+
+</details>
+
+---
+
+<details>
+
+<summary>Create the new folders on the machine that's being migrated to</summary>
+
+* Note: This assumes you have a clean slate on the new machine with the database being migrated over.
+
+  * ```
+    mkdir -p ~/vaultwarden/{data,db,backup}
+    cd ~/vaultwarden
+    ```
+</details>
