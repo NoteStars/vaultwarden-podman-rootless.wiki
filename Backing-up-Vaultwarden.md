@@ -100,39 +100,36 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
   ```
 
 </details>
-
 <details>
   <summary>Create a new Vaultwarden Instance</summary>
+
   <details>
     <summary>Docker Compose</summary>
 
-    * ```
-      services:
-        db:
-          image: postgres:17
-          container_name: vaultwarden-db
-          environment:
-            POSTGRES_DB: vaultwarden
-            POSTGRES_USER: vaultwarden
-            POSTGRES_PASSWORD: postgres_db_password
-          volumes:
-            - ./db:/var/lib/postgresql/data
-          ports:
-            - "5432:5432"
+```yaml
+services:
+  db:
+    image: postgres:17
+    container_name: vaultwarden-db
+    environment:
+      POSTGRES_DB: vaultwarden
+      POSTGRES_USER: vaultwarden
+      POSTGRES_PASSWORD: postgres_db_password
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
 
-        vaultwarden:
-          image: vaultwarden/server:latest
-          container_name: vaultwarden
-          depends_on:
-            - db
-          environment:
-            DATABASE_URL: "postgresql://vaultwarden:postgres_db_password@db:5432/vaultwarden"
-          volumes:
-            - ./data:/data
-          ports:
-            - "1111:80"
-          restart: unless-stopped
-      ```
-   
-  </details>
-</details
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "postgresql://vaultwarden:postgres_db_password@db:5432/vaultwarden"
+    volumes:
+      - ./data:/data
+    ports:
+      - "1111:80"
+    restart: unless-stopped
+```
