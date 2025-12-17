@@ -88,5 +88,28 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     cd ~/vaultwarden
     ```
 
-* To ***restore*** and *overwrite* an existing instance, check out [Restore](https://github.com/ttionya/vaultwarden-backup?tab=readme-ov-file#restore).
+* To ***restore*** and *overwrite* an existing instance, check out [ttionya/vaultwarden-backup/Restore](https://github.com/ttionya/vaultwarden-backup?tab=readme-ov-file#restore).
 </details>
+
+<details>
+<summary>Copy the .pem, .rsa</summary>
+
+* ```
+  cp /path/to/backup/*.dump ~/vaultwarden/backup/
+  cp /path/to/backup/*.pem ~/vaultwarden/data/
+  ```
+
+</details>
+
+<details>
+  <summary>Create a new Vaultwarden Instance</summary>
+  
+---
+
+  <details>
+    <summary>Docker Compose</summary>
+
+    
+
+  </details>
+</details
