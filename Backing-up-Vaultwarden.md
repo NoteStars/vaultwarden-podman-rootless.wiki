@@ -137,7 +137,7 @@ services:
 <details>
 <summary>Restore the Database</summary
 
-```
+```bash
 docker exec -i vaultwarden-db pg_restore \
   --username=vaultwarden \
   --dbname=vaultwarden \
