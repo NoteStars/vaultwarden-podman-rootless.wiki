@@ -1,7 +1,7 @@
 # Container Image to Use
 There are many ways we could backup Vaultwarden. We're going to use [ttionya/vaultwarden-backup](https://github.com/ttionya/vaultwarden-backup)'s version. 
 
-Make sure you have rclone configured inside the `vaultwarden` user and not as your previledged user. 
+Make sure you have rclone configured inside the `vaultwarden` user and not as your privileged user. 
 
 ## Create the Backup Containers
 
@@ -35,7 +35,7 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     DNS=1.1.1.1
     ```
 - `vaultwarden-backup.volume`
-   ```
-   [Volume]
-   VolumeName=vaultwarden-rclone-data
-   ```
+  - ```
+    [Volume]
+    VolumeName=vaultwarden-rclone-data
+    ```
