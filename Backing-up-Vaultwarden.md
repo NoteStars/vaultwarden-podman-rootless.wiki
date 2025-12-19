@@ -49,7 +49,7 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     Environment=DATA_DIR=/data
     Image=docker.io/ttionya/vaultwarden-backup
     Pod=vaultwarden.pod
-    Volume=vaultwarden-app.volume:/bitwarden/data
+    Volume=vaultwarden-app.volume:/data
     Volume=vaultwarden-rclone-data:/config
     Volume=/home/vaultwarden/.config/rclone:/config/rclone # Mounts rclone
     DNS=1.1.1.1
