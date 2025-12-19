@@ -35,10 +35,10 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
     Environment=RCLONE_REMOTE_NAME=BitwardenBackup
     Environment=RCLONE_REMOTE_DIR=/BitwardenBackup/
     Environment=RCLONE_GLOBAL_FLAG=''
-    Environment=CRON=CRON=5 * * * * bash /app/backup.sh
+    Environment=CRON=CRON="5 * * * *"
     Environment=ZIP_ENABLE=TRUE
     Environment=ZIP_TYPE=zip
-    Environment=BACKUP_FILE_SUFFIX='%Y%m%d' 
+    Environment=BACKUP_FILE_SUFFIX="%Y%m%d-%H%M%"
     Environment=ZIP_PASSWORD=zip_password
     Environment=BACKUP_KEEP_DAYS='7'
     Environment=DB_TYPE=postgresql
