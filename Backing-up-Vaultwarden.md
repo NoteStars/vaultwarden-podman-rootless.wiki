@@ -71,7 +71,7 @@ Make sure you have rclone configured inside the `vaultwarden` user and not as yo
 
 <summary>Once you have it downloaded on a Linux machine, run the following to extract a .zip:</summary>
     
-* `unzip -P zip_password <file_name>/backup.service.zip`
+* `unzip -p zip_password <file_name>/backup.service.zip`
 * You should see a `.pem`, `.dump`, or more depending on your Vaultwarden instance
 * Extract all remaining folders from the `.zip` if necessary
 
